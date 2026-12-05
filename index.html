@@ -18,7 +18,7 @@ img{display:block;max-width:100%}
 header{border-bottom:1px solid var(--line)}
 nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:78px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:750;line-height:1.18}
-.brand img{width:52px;height:52px;border-radius:50%}
+.brand img{width:52px;height:52px;flex:none;object-fit:contain;border-radius:50%}
 .brand small{display:block;font-weight:500;color:var(--muted)}
 .links{display:flex;gap:22px;color:var(--muted);font-size:.91rem}
 .links a:hover{color:white}
@@ -41,20 +41,17 @@ p{color:var(--muted)}
 .shot img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:48% 48%}
 figcaption{padding:9px 14px;color:#d4daf0;font-size:.78rem}
 section:not(.hero){padding-block:clamp(55px,8vw,94px)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
-.card{display:grid;gap:6px;padding:20px;border:1px solid var(--line);border-radius:13px;background:var(--surface);transition:transform .2s,border-color .2s}
-.featured-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
-.featured-cards + .cards{margin-top:14px}
-.photo-card{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden}
-.photo-card img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
-.photo-card .card-copy{display:grid;gap:6px;padding:15px 16px;color:inherit;font-size:inherit}
-.photo-card h3{line-height:1.25}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.card{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:13px;background:var(--surface);transition:transform .2s,border-color .2s}
+.card img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.card-copy{display:flex;flex:1;flex-direction:column;gap:6px;padding:15px 16px}
 .card:hover{transform:translateY(-3px);border-color:var(--accent)}
-.card span{color:var(--accent);font-size:.88rem}
+.card h3{line-height:1.25}
+.card span{margin-top:auto;color:var(--accent);font-size:.88rem}
 h3{font-size:1.12rem}
 #sobre,#localizacao{border-top:1px solid var(--line)}
 #sobre{background:#101524}
-.about-logo{width:min(220px,60%);border-radius:50%;justify-self:center}
+.about-logo{width:min(220px,60%);height:auto;aspect-ratio:1;object-fit:contain;border-radius:50%;justify-self:center}
 address{font-style:normal;color:var(--muted)}
 iframe{width:100%;height:320px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 footer{border-top:1px solid var(--line);padding:23px 0 85px;color:var(--muted);font-size:.9rem}
@@ -64,7 +61,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .reveal{animation:appear .55s ease both}
 @keyframes appear{from{opacity:0;translate:0 17px}to{opacity:1;translate:0 0}}
 @media(max-width:760px){.hero-grid,.split{grid-template-columns:1fr;gap:28px}.shot img{aspect-ratio:3/2}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.links{gap:14px}.links a:first-child{display:none}.about-logo{width:124px;justify-self:start}}
-@media(max-width:420px){.wrap{width:calc(100% - 30px)}nav{gap:8px}.brand{font-size:.83rem;gap:8px}.brand img{width:39px;height:39px}.links{font-size:.81rem;gap:10px}.card{padding:14px}.photo-card{padding:0}.photo-card .card-copy{padding:12px}.button{padding:11px 13px}}
+@media(max-width:420px){.wrap{width:calc(100% - 30px)}nav{gap:8px}.brand{font-size:.83rem;gap:8px}.brand img{width:39px;height:39px}.links{font-size:.81rem;gap:10px}.card-copy{padding:12px}.button{padding:11px 13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -85,31 +82,85 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </div></section>
 <section id="servicos"><div class="wrap">
 <span class="eyebrow">Serviços</span><h2>O que seu carro precisa?</h2><p>Escolha um serviço para falar com a oficina pelo WhatsApp.</p>
-<div class="cards featured-cards">
-<a class="card photo-card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20freios." aria-label="Consultar Freios pelo WhatsApp">
-  <img src="assets/freios.webp" alt="" width="720" height="477" loading="lazy" decoding="async">
-  <div class="card-copy"><h3>Freios</h3><span>Consultar no WhatsApp ↗</span></div>
-</a>
-<a class="card photo-card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20troca%20de%20%C3%B3leo." aria-label="Consultar Troca de óleo pelo WhatsApp">
-  <img src="assets/troca-de-oleo.webp" alt="" width="720" height="477" loading="lazy" decoding="async">
-  <div class="card-copy"><h3>Troca de óleo</h3><span>Consultar no WhatsApp ↗</span></div>
-</a>
-<a class="card photo-card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20el%C3%A9trica%20automotiva." aria-label="Consultar Elétrica automotiva pelo WhatsApp">
-  <img src="assets/eletrica.webp" alt="" width="720" height="477" loading="lazy" decoding="async">
-  <div class="card-copy"><h3>Elétrica automotiva</h3><span>Consultar no WhatsApp ↗</span></div>
-</a>
-<a class="card photo-card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20escapamento." aria-label="Consultar Escapamento pelo WhatsApp">
-  <img src="assets/escapamento.webp" alt="" width="720" height="477" loading="lazy" decoding="async">
-  <div class="card-copy"><h3>Escapamento</h3><span>Consultar no WhatsApp ↗</span></div>
-</a>
+<div class="cards">
+  <a class="card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20freios." aria-label="Consultar Freios pelo WhatsApp">
+    <img src="assets/freios.webp" alt="" width="720" height="477" loading="lazy" decoding="async">
+    <div class="card-copy">
+      <h3>Freios</h3>
+      <span>Consultar no WhatsApp ↗</span>
+    </div>
+  </a>
+  <a class="card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20troca%20de%20%C3%B3leo." aria-label="Consultar Troca de óleo pelo WhatsApp">
+    <img src="assets/troca-de-oleo.webp" alt="" width="720" height="477" loading="lazy" decoding="async">
+    <div class="card-copy">
+      <h3>Troca de óleo</h3>
+      <span>Consultar no WhatsApp ↗</span>
+    </div>
+  </a>
+  <a class="card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20el%C3%A9trica%20automotiva." aria-label="Consultar Elétrica automotiva pelo WhatsApp">
+    <img src="assets/eletrica.webp" alt="" width="720" height="477" loading="lazy" decoding="async">
+    <div class="card-copy">
+      <h3>Elétrica automotiva</h3>
+      <span>Consultar no WhatsApp ↗</span>
+    </div>
+  </a>
+  <a class="card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20escapamento." aria-label="Consultar Escapamento pelo WhatsApp">
+    <img src="assets/escapamento.webp" alt="" width="720" height="477" loading="lazy" decoding="async">
+    <div class="card-copy">
+      <h3>Escapamento</h3>
+      <span>Consultar no WhatsApp ↗</span>
+    </div>
+  </a>
+  <a class="card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20revis%C3%A3o." aria-label="Consultar Revisão pelo WhatsApp">
+    <img src="assets/revisao.webp" alt="" width="720" height="477" loading="lazy" decoding="async">
+    <div class="card-copy">
+      <h3>Revisão</h3>
+      <span>Consultar no WhatsApp ↗</span>
+    </div>
+  </a>
+  <a class="card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20suspens%C3%A3o." aria-label="Consultar Suspensão pelo WhatsApp">
+    <img src="assets/suspensao.webp" alt="" width="720" height="477" loading="lazy" decoding="async">
+    <div class="card-copy">
+      <h3>Suspensão</h3>
+      <span>Consultar no WhatsApp ↗</span>
+    </div>
+  </a>
+  <a class="card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20embreagem." aria-label="Consultar Embreagem pelo WhatsApp">
+    <img src="assets/embreagem.webp" alt="" width="720" height="477" loading="lazy" decoding="async">
+    <div class="card-copy">
+      <h3>Embreagem</h3>
+      <span>Consultar no WhatsApp ↗</span>
+    </div>
+  </a>
+  <a class="card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20acess%C3%B3rios." aria-label="Consultar Acessórios pelo WhatsApp">
+    <img src="assets/acessorios.webp" alt="" width="720" height="477" loading="lazy" decoding="async">
+    <div class="card-copy">
+      <h3>Acessórios</h3>
+      <span>Consultar no WhatsApp ↗</span>
+    </div>
+  </a>
+  <a class="card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20motor%20de%20partida." aria-label="Consultar Motor de partida pelo WhatsApp">
+    <img src="assets/motor-de-partida.webp" alt="" width="720" height="477" loading="lazy" decoding="async">
+    <div class="card-copy">
+      <h3>Motor de partida</h3>
+      <span>Consultar no WhatsApp ↗</span>
+    </div>
+  </a>
+  <a class="card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20alternador." aria-label="Consultar Alternador pelo WhatsApp">
+    <img src="assets/alternador.webp" alt="" width="720" height="477" loading="lazy" decoding="async">
+    <div class="card-copy">
+      <h3>Alternador</h3>
+      <span>Consultar no WhatsApp ↗</span>
+    </div>
+  </a>
+  <a class="card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20mec%C3%A2nica%20em%20geral." aria-label="Consultar Mecânica em geral pelo WhatsApp">
+    <img src="assets/mecanica-geral.webp" alt="" width="720" height="477" loading="lazy" decoding="async">
+    <div class="card-copy">
+      <h3>Mecânica em geral</h3>
+      <span>Consultar no WhatsApp ↗</span>
+    </div>
+  </a>
 </div>
-<div class="cards"><a class="card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20revis%C3%A3o." aria-label="Consultar Revisão pelo WhatsApp"><h3>Revisão</h3><span>Consultar no WhatsApp ↗</span></a>
-<a class="card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20suspens%C3%A3o." aria-label="Consultar Suspensão pelo WhatsApp"><h3>Suspensão</h3><span>Consultar no WhatsApp ↗</span></a>
-<a class="card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20embreagem." aria-label="Consultar Embreagem pelo WhatsApp"><h3>Embreagem</h3><span>Consultar no WhatsApp ↗</span></a>
-<a class="card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20acess%C3%B3rios." aria-label="Consultar Acessórios pelo WhatsApp"><h3>Acessórios</h3><span>Consultar no WhatsApp ↗</span></a>
-<a class="card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20motor%20de%20partida." aria-label="Consultar Motor de partida pelo WhatsApp"><h3>Motor de partida</h3><span>Consultar no WhatsApp ↗</span></a>
-<a class="card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20alternador." aria-label="Consultar Alternador pelo WhatsApp"><h3>Alternador</h3><span>Consultar no WhatsApp ↗</span></a>
-<a class="card" href="https://wa.me/5517992103070?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20mec%C3%A2nica%20em%20geral." aria-label="Consultar Mecânica em geral pelo WhatsApp"><h3>Mecânica em geral</h3><span>Consultar no WhatsApp ↗</span></a></div>
 </div></section>
 <section id="sobre"><div class="wrap split">
 <div><span class="eyebrow">Sobre a oficina</span><h2>Vitor Serviços Automotivos</h2><p>No Jardim Laguna, em Mirassol, a Vitor reúne revisão, reparos mecânicos e serviços de elétrica automotiva no mesmo endereço.</p>
